@@ -924,34 +924,6 @@ export default function useGame(canvasRef) {
     localStorage.setItem("sebi-tutorial-seen", "true");
   }, []);
 
-  //reset password 
-
-  const resetHighScore = useCallback(() => {
-    console.log("Réinitialisation du highscore");
-
-    // Réinitialiser le highscore local
-    setHighScore(0);
-    // Supprimé: localStorage.setItem("sebi-highscore", "0");
-
-    // Réinitialiser le highscore en base de données
-    fetch("/api/scores/reset", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        gameSlug: "sebi-run"
-      }),
-      credentials: 'include',
-    })
-      .then(res => res.json())
-      .then(data => {
-        console.log("Highscore réinitialisé:", data);
-        // Optionnel : afficher une notification
-      })
-      .catch(err => {
-        console.error("Erreur lors de la réinitialisation du highscore:", err);
-      });
-  }, []);
-
   // État pour les statistiques du joueur (pour l'IA)
   const [playerStats, setPlayerStats] = useState({
     jumps: 0,
@@ -1051,7 +1023,6 @@ export default function useGame(canvasRef) {
     },
     reset,
     rewardUnlocked,
-    resetHighScore,
     currentSpeed, // Nouveau: exposer la vitesse actuelle
     playerStats,
     rewardMilestones,

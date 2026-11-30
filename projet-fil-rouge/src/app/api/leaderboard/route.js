@@ -36,7 +36,7 @@ const publicPlayerStages = [
   { $unset: '_id' },
 ];
 
-function topPlayersOfGame(gameSlug) {
+function topPlayersOfGame(gameSlug, limit) {
   return Score.aggregate([
     { $match: { gameSlug } },
     {
@@ -47,7 +47,7 @@ function topPlayersOfGame(gameSlug) {
       },
     },
     { $sort: { bestScore: -1 } },
-    { $limit: PODIUM_SIZE },
+    { $limit: limit },
     ...publicPlayerStages,
   ]);
 }
@@ -63,26 +63,16 @@ function topPlayersOverall() {
   ]);
 }
 
-function sebiRanking() {
-  return Score.aggregate([
-    { $match: { gameSlug: 'sebi-run' } },
-    { $group: { _id: '$userId', totalScore: { $sum: '$score' }, gamesPlayed: { $sum: 1 } } },
-    { $sort: { totalScore: -1 } },
-    { $limit: RANKING_SIZE },
-    ...publicPlayerStages,
-  ]);
-}
-
 export async function GET() {
   try {
     await connectDB();
 
-    const [topSebi, topJames, topGlobal, sebiPlayers] = await Promise.all([
-      topPlayersOfGame('sebi-run'),
-      topPlayersOfGame('james-hibou'),
+    const [sebiPlayers, topJames, topGlobal] = await Promise.all([
+      topPlayersOfGame('sebi-run', RANKING_SIZE),
+      topPlayersOfGame('james-hibou', PODIUM_SIZE),
       topPlayersOverall(),
-      sebiRanking(),
     ]);
+    const topSebi = sebiPlayers.slice(0, PODIUM_SIZE);
 
     return NextResponse.json({ topSebi, topJames, topGlobal, sebiPlayers });
   } catch (error) {

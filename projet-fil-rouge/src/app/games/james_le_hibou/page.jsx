@@ -99,7 +99,6 @@ export default function JamesLeHibouGame() {
   const [wrongCount, setWrongCount] = useState(0);
   const [jamesSpeech, setJamesSpeech] = useState("");
   const [showBubble, setShowBubble] = useState(false);
-  const [resettingScore, setResettingScore] = useState(false);
   
   const timerRef = useRef(null);
   const lastTickRef = useRef(Date.now());
@@ -286,27 +285,6 @@ export default function JamesLeHibouGame() {
     if (selected === null && gameState === "GAME") setSelected(choice);
   };
 
-  const resetHighscore = () => {
-    if (resettingScore) return;
-    
-    setResettingScore(true);
-    fetch(`/api/scores/reset`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ gameSlug: GAME_SLUG })
-    })
-      .then(res => res.json())
-      .then(data => {
-        if (data.success) {
-          setHighscore(0);
-          setJamesSpeech("Ton meilleur score a été remis à zéro !");
-          setShowBubble(true);
-          setTimeout(() => setShowBubble(false), 3000);
-        }
-      })
-      .finally(() => setResettingScore(false));
-  };
-
   // Rendu des différentes parties du jeu
   const renderStartScreen = () => (
     <div className="max-w-md w-full bg-white rounded-3xl shadow-xl p-8 flex flex-col items-center border-4 border-blue-400 mt-24">
@@ -332,13 +310,6 @@ export default function JamesLeHibouGame() {
         {highscore > 0 && (
           <div className="mt-4 text-center">
             <p className="text-xl text-blue-600 mb-3">Ton meilleur score : <span className="font-bold text-2xl">{highscore}</span></p>
-            <button 
-              onClick={resetHighscore} 
-              className="px-4 py-2 bg-red-400 hover:bg-red-500 text-white rounded-full text-lg"
-              disabled={resettingScore}
-            >
-              {resettingScore ? "Réinitialisation..." : "Recommencer à zéro"}
-            </button>
           </div>
         )}
       </div>

@@ -13,7 +13,6 @@ export async function GET() {
     const startOfToday = new Date();
     startOfToday.setHours(0, 0, 0, 0);
     const oneWeekAgo = new Date(Date.now() - 7 * DAY_IN_MS);
-    const thirtyDaysAgo = new Date(Date.now() - 30 * DAY_IN_MS);
 
     try {
         await connectDB();
@@ -25,10 +24,9 @@ export async function GET() {
             activePlayerIds,
             mostPlayedGames,
             topPlayers,
-            registrationTrend,
         ] = await Promise.all([
-            User.countDocuments(),
-            User.countDocuments({ createdAt: { $gte: startOfToday } }),
+            User.countDocuments({ isActivated: true }),
+            User.countDocuments({ isActivated: true, createdAt: { $gte: startOfToday } }),
             Score.countDocuments(),
             Score.distinct('userId', { createdAt: { $gte: oneWeekAgo } }),
             Score.aggregate([
@@ -44,11 +42,6 @@ export async function GET() {
                 { $unwind: '$userInfo' },
                 { $project: { _id: 1, userName: '$userInfo.firstName', gameSlug: 1, score: 1 } },
             ]),
-            User.aggregate([
-                { $match: { createdAt: { $gte: thirtyDaysAgo } } },
-                { $group: { _id: { $dateToString: { format: '%Y-%m-%d', date: '$createdAt' } }, count: { $sum: 1 } } },
-                { $sort: { _id: 1 } },
-            ]),
         ]);
 
         return NextResponse.json({
@@ -58,7 +51,6 @@ export async function GET() {
             activeUsers: activePlayerIds.length,
             mostPlayedGames,
             topPlayers,
-            registrationTrend,
         });
     } catch (error) {
         console.error('Admin stats failed:', error);

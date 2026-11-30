@@ -7,26 +7,29 @@ import { forgotPasswordSchema, parseJsonBody } from "@/server/validation";
 
 const RESET_TOKEN_TTL_MS = 10 * 60 * 1000;
 
+async function issueResetLink(email) {
+  await connectDB();
+  const resetToken = crypto.randomBytes(32).toString("hex");
+  const user = await User.findOneAndUpdate(
+    { email },
+    {
+      resetPasswordToken: crypto.createHash("sha256").update(resetToken).digest("hex"),
+      resetPasswordExpires: Date.now() + RESET_TOKEN_TTL_MS,
+    }
+  );
+  if (user) await sendPasswordResetEmail(email, resetToken);
+}
+
 /**
- * Always returns the same response, and sends the email after responding, so
- * neither the message nor the response time reveals whether an account exists.
+ * Always returns the same response, and does all the account work (lookup,
+ * token, email) after responding, so neither the message nor the response time
+ * reveals whether an account exists.
  */
 export const POST = async (req) => {
   const { data, errorResponse } = await parseJsonBody(req, forgotPasswordSchema);
   if (errorResponse) return errorResponse;
-  const { email } = data;
 
-  await connectDB();
-  const user = await User.findOne({ email });
-
-  if (user) {
-    const resetToken = crypto.randomBytes(32).toString("hex");
-    user.resetPasswordToken = crypto.createHash("sha256").update(resetToken).digest("hex");
-    user.resetPasswordExpires = Date.now() + RESET_TOKEN_TTL_MS;
-    await user.save();
-
-    after(() => sendPasswordResetEmail(email, resetToken).catch((error) => console.error("Reset email failed:", error)));
-  }
+  after(() => issueResetLink(data.email).catch((error) => console.error("Password reset failed:", error)));
 
   return NextResponse.json({ message: "Si un compte existe pour cet email, un lien de réinitialisation a été envoyé." });
 };

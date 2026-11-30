@@ -29,17 +29,19 @@ export const registerSchema = z.object({
 
 export const forgotPasswordSchema = z.object({ email });
 
+const emailLinkToken = requiredString('Lien').regex(/^[a-f0-9]{64}$/, 'Lien invalide');
+
 export const resetPasswordSchema = z.object({
-  token: requiredString('Lien').regex(/^[a-f0-9]{64}$/, 'Lien invalide'),
+  token: emailLinkToken,
   newPassword,
 });
+
+export const activationSchema = z.object({ token: emailLinkToken });
 
 export const scoreSchema = z.object({
   gameSlug,
   score: z.number({ invalid_type_error: 'Score invalide', required_error: 'Score requis' }).finite().nonnegative('Score invalide'),
 });
-
-export const gameSlugSchema = z.object({ gameSlug });
 
 /**
  * Type checks are what block NoSQL injection: an operator object such as

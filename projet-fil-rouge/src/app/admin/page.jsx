@@ -10,7 +10,6 @@ export default function AdminDashboard() {
         activeUsers: 0,
         mostPlayedGames: [],
         topPlayers: [],
-        registrationTrend: []
     });
 
     const [isLoading, setIsLoading] = useState(true);
@@ -38,7 +37,7 @@ export default function AdminDashboard() {
 
     const statCards = [
         {
-            title: 'Utilisateurs totaux',
+            title: 'Comptes activés',
             value: stats.totalUsers,
             icon: '👥',
             color: 'from-blue-500 to-blue-600',
@@ -197,36 +196,6 @@ export default function AdminDashboard() {
                                 </a>
                                 
                             </div>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Quick Actions */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all duration-300">
-                        <div className="text-center">
-                            <div className="text-4xl mb-4">📊</div>
-                            <h3 className="text-xl font-semibold text-gray-800 mb-2">Analyser les données</h3>
-                            <p className="text-gray-600 mb-4">Consultez les métriques détaillées de votre plateforme</p>
-                            <a href="/admin/stats" className="text-blue-600 hover:text-blue-800 font-medium">En savoir plus →</a>
-                        </div>
-                    </div>
-
-                    <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all duration-300">
-                        <div className="text-center">
-                            <div className="text-4xl mb-4">👥</div>
-                            <h3 className="text-xl font-semibold text-gray-800 mb-2">Gérer les utilisateurs</h3>
-                            <p className="text-gray-600 mb-4">Ajouter, modifier ou supprimer des comptes utilisateurs</p>
-                            <a href="/admin/users" className="text-green-600 hover:text-green-800 font-medium">Gérer →</a>
-                        </div>
-                    </div>
-
-                    <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all duration-300">
-                        <div className="text-center">
-                            <div className="text-4xl mb-4">🎮</div>
-                            <h3 className="text-xl font-semibold text-gray-800 mb-2">Supervision des jeux</h3>
-                            <p className="text-gray-600 mb-4">Surveillez l'activité et les performances des jeux</p>
-                            <a href="/admin/games" className="text-purple-600 hover:text-purple-800 font-medium">Voir →</a>
                         </div>
                     </div>
                 </div>
