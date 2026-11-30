@@ -21,7 +21,7 @@ export async function getCurrentUser() {
   }
 
   await connectDB();
-  return User.findById(payload.userId).select('-password').lean();
+  return User.findById(payload.userId).lean();
 }
 
 /**

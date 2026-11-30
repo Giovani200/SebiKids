@@ -12,7 +12,7 @@ function sendMail({ to, subject, text }) {
 }
 
 function activationUrl(activationToken) {
-  return `${process.env.NEXT_PUBLIC_BASE_URL}/api/auth/activate?token=${activationToken}`;
+  return `${process.env.NEXT_PUBLIC_BASE_URL}/activate?token=${activationToken}`;
 }
 
 export function sendParentalApprovalEmail(parentEmail, childName, activationToken) {
@@ -21,11 +21,19 @@ export function sendParentalApprovalEmail(parentEmail, childName, activationToke
     subject: 'Approbation parentale requise',
     text: `Bonjour,
 
-Votre enfant ${childName} s'est inscrit sur Sebi. Pour valider son inscription, cliquez sur le lien suivant (valable 7 jours) :
+Votre enfant ${childName} souhaite s'inscrire sur Sebi, un site de mini-jeux éducatifs. Son compte ne sera activé qu'avec votre accord.
+
+Ce que Sebi enregistre : son prénom, son nom, son âge, son adresse email, votre adresse email, ses scores et ses récompenses.
+Ce qui est visible publiquement : son prénom, l'initiale de son nom et son avatar, dans le classement des joueurs.
+Politique de confidentialité : ${process.env.NEXT_PUBLIC_BASE_URL}/privacy
+
+Pour donner votre accord, ouvrez le lien suivant (valable 7 jours) :
 
 ${activationUrl(activationToken)}
 
-Si vous n'êtes pas à l'origine de cette demande, ignorez cet email.`,
+Vous pouvez retirer votre accord à tout moment en répondant à cet email : le compte et toutes ses données seront supprimés.
+
+Si vous n'êtes pas à l'origine de cette demande, ignorez cet email : aucun compte ne sera activé.`,
   });
 }
 

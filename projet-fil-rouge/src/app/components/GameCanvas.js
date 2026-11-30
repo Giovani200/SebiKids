@@ -15,7 +15,7 @@ export default function GameCanvas() {
   const {
     score, highScore, isGameOver, isGameReady,
     jump, reset, nightMode, showTutorial, closeTutorial, rewardUnlocked,
-    resetHighScore, currentSpeed
+    currentSpeed
   } = useGame(canvasRef);
 
   // State pour l'interface du jeu
@@ -210,16 +210,6 @@ export default function GameCanvas() {
               >
                 <span className="mr-2">🔄</span>
                 {t('game.playAgain')}
-              </button>
-
-              <button
-                className="bg-gradient-to-r from-red-100 to-red-200 hover:from-red-200 hover:to-red-300
-                           px-8 py-4 rounded-full font-bold text-xl shadow-sm transition-all duration-300 
-                           hover:scale-105 border border-red-200 flex items-center text-red-700"
-                onClick={resetHighScore}
-              >
-                <span className="mr-2">🗑️</span>
-                {t('game.resetRecord')}
               </button>
             </div>
 

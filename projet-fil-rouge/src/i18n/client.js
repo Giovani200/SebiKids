@@ -209,6 +209,15 @@ const resources = {
                 "loginButton": "Se connecter"
             },
 
+            "activation": {
+                "title": "Activer le compte",
+                "message": "Cliquez sur le bouton ci-dessous pour confirmer l'activation de ce compte Sebi.",
+                "confirmButton": "Je confirme l'activation",
+                "confirming": "Activation en cours...",
+                "missingToken": "Lien invalide ou incomplet.",
+                "genericError": "L'activation a échoué. Réessayez plus tard."
+            },
+
             "resetPassword": {
                 "sebiAlt": "Sebi la gazelle",
                 "title": "Nouveau mot de passe",
@@ -590,6 +599,15 @@ const resources = {
                 "title": "Your registration has been successfully validated!",
                 "message": "Thank you for joining the Sebi adventure! You can now access all the features of the platform.",
                 "loginButton": "Log in"
+            },
+
+            "activation": {
+                "title": "Activate the account",
+                "message": "Click the button below to confirm the activation of this Sebi account.",
+                "confirmButton": "I confirm the activation",
+                "confirming": "Activating...",
+                "missingToken": "Invalid or incomplete link.",
+                "genericError": "Activation failed. Please try again later."
             },
 
             "resetPassword": {

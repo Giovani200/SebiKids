@@ -43,6 +43,7 @@ const userSchema = new mongoose.Schema({
   activationTokenHash: {
     type: String,
     index: true,
+    select: false,
   },
   activationExpiresAt: {
     type: Date,
@@ -50,6 +51,7 @@ const userSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true,
+    select: false,
   },
   createdAt: {
     type: Date,
@@ -58,6 +60,7 @@ const userSchema = new mongoose.Schema({
   resetPasswordToken: {
     type: String,
     index: true,
+    select: false,
   },
   resetPasswordExpires: {
     type: Date
@@ -67,6 +70,8 @@ const userSchema = new mongoose.Schema({
     default: false
   }
 });
+
+userSchema.index({ isAdmin: 1 }, { unique: true, partialFilterExpression: { isAdmin: true } });
 
 module.exports = mongoose.models.User || mongoose.model('User', userSchema);
 

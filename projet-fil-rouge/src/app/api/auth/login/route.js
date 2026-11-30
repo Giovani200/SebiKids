@@ -21,7 +21,7 @@ export const POST = async (req) => {
 
   await connectDB();
 
-  const user = await User.findOne({ email });
+  const user = await User.findOne({ email }).select('+password');
   const isMatch = await bcrypt.compare(password, user?.password ?? DUMMY_PASSWORD_HASH);
   if (!user || !isMatch) {
     return NextResponse.json(INVALID_CREDENTIALS, { status: 401 });

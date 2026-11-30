@@ -1,4 +1,4 @@
-export default function UserTable({ users, onEdit, onDelete, isLoading }) {
+export default function UserTable({ users, onDelete, isLoading }) {
     if (isLoading) {
         return (
             <div className="bg-white rounded-lg shadow">
@@ -61,18 +61,14 @@ export default function UserTable({ users, onEdit, onDelete, isLoading }) {
                                     </span>
                                 </td>
                                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                    <button
-                                        onClick={() => onEdit(user)}
-                                        className="text-indigo-600 hover:text-indigo-900 mr-4"
-                                    >
-                                        Modifier
-                                    </button>
-                                    <button
-                                        onClick={() => onDelete(user._id)}
-                                        className="text-red-600 hover:text-red-900"
-                                    >
-                                        Supprimer
-                                    </button>
+                                    {!user.isAdmin && (
+                                        <button
+                                            onClick={() => onDelete(user._id)}
+                                            className="text-red-600 hover:text-red-900"
+                                        >
+                                            Supprimer
+                                        </button>
+                                    )}
                                 </td>
                             </tr>
                         ))
